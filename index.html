@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIG FORGE — Configurateur PC</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">RIG<em>FORGE</em></span>
+      </div>
+      <nav class="header-nav">
+        <a href="#configurator" class="nav-link active">Configurateur</a>
+        <a href="#comparator" class="nav-link">Comparateur GPU</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">ALPHA v2.4</div>
+    <h1 class="hero-title">
+      Construis ton<br/>
+      <span class="gradient-text">PC PARFAIT</span>
+    </h1>
+    <p class="hero-sub">Paramétrez votre budget, usage et résolution — obtenez une configuration optimisée en un clic.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">42+</span><span class="stat-label">Composants</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">Usages</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Gratuit</span></div>
+    </div>
+  </section>
+
+  <!-- Configurator -->
+  <section class="section" id="configurator">
+    <div class="section-label">// 01 — PARAMÈTRES</div>
+    <h2 class="section-title">Configuration Personnalisée</h2>
+
+    <div class="configurator-grid">
+      <!-- Form -->
+      <div class="form-panel glass-card">
+        <div class="form-group">
+          <label class="form-label">
+            <span class="label-icon">💰</span>
+            Budget
+          </label>
+          <div class="budget-display">
+            <span id="budgetValue">1000</span><span class="budget-unit">€</span>
+          </div>
+          <input type="range" id="budget" min="400" max="5000" step="50" value="1000" class="range-slider" />
+          <div class="range-markers">
+            <span>400€</span><span>1500€</span><span>3000€</span><span>5000€</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span class="label-icon">🎯</span>
+            Usage principal
+          </label>
+          <div class="usage-grid">
+            <button class="usage-btn active" data-usage="gaming">
+              <span class="usage-icon">🎮</span>
+              <span class="usage-name">Gaming</span>
+            </button>
+            <button class="usage-btn" data-usage="streaming">
+              <span class="usage-icon">📡</span>
+              <span class="usage-name">Streaming</span>
+            </button>
+            <button class="usage-btn" data-usage="video">
+              <span class="usage-icon">🎬</span>
+              <span class="usage-name">Montage Vidéo</span>
+            </button>
+            <button class="usage-btn" data-usage="office">
+              <span class="usage-icon">💼</span>
+              <span class="usage-name">Bureautique</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span class="label-icon">🖥️</span>
+            Résolution cible
+          </label>
+          <div class="res-toggle">
+            <button class="res-btn active" data-res="1080p">1080p</button>
+            <button class="res-btn" data-res="1440p">1440p</button>
+            <button class="res-btn" data-res="4K">4K</button>
+          </div>
+        </div>
+
+        <button class="generate-btn" id="generateBtn">
+          <span class="btn-content">
+            <span class="btn-icon">⚡</span>
+            Générer ma configuration
+          </span>
+          <div class="btn-glow"></div>
+        </button>
+      </div>
+
+      <!-- Result -->
+      <div class="result-panel" id="resultPanel">
+        <div class="result-placeholder" id="resultPlaceholder">
+          <div class="placeholder-icon">🖥️</div>
+          <p>Remplissez le formulaire et cliquez sur<br/><strong>Générer ma configuration</strong></p>
+        </div>
+
+        <div class="result-content hidden" id="resultContent">
+          <div class="result-header">
+            <div>
+              <div class="result-badge" id="resultBadge">GAMING · 1080p</div>
+              <h3 class="result-title">Configuration Recommandée</h3>
+            </div>
+            <div class="total-price-block">
+              <span class="total-label">Total estimé</span>
+              <span class="total-price" id="totalPrice">0€</span>
+            </div>
+          </div>
+
+          <div class="components-list" id="componentsList"></div>
+
+          <div class="game-fps-section" id="gameFpsSection">
+            <div class="perf-label-row">🎮 FPS estimés par jeu</div>
+            <div class="game-fps-grid" id="gameFpsGrid"></div>
+          </div>
+
+          <div class="result-actions">
+            <button class="action-btn secondary" id="exportBtn">📋 Copier la liste</button>
+            <button class="action-btn primary" id="compareFromResultBtn">⚖️ Comparer les composants</button>
+          </div>
+
+          <div class="perf-bars">
+            <div class="perf-label-row">
+              <span>Performances générales</span>
+            </div>
+            <div class="perf-bar-group" id="perfBars"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GPU Comparator -->
+  <section class="section" id="comparator">
+    <div class="section-label">// 02 — COMPARATEUR</div>
+    <h2 class="section-title">Comparer deux composants</h2>
+
+    <div class="comparator-wrap glass-card">
+      <!-- Sélection catégorie -->
+      <div class="compare-category-tabs" id="compareCategoryTabs">
+        <button class="comp-tab active" data-cat="gpu">🎮 GPU</button>
+        <button class="comp-tab" data-cat="cpu">⚙️ CPU</button>
+        <button class="comp-tab" data-cat="ram">🧠 RAM</button>
+        <button class="comp-tab" data-cat="ssd">💾 SSD</button>
+        <button class="comp-tab" data-cat="psu">⚡ PSU</button>
+        <button class="comp-tab" data-cat="mobo">🔌 Carte Mère</button>
+      </div>
+
+      <div class="compare-selects">
+        <div class="compare-col">
+          <label class="form-label" id="comp1Label">Composant 1</label>
+          <select id="comp1Select" class="gpu-select"></select>
+        </div>
+        <div class="compare-vs">VS</div>
+        <div class="compare-col">
+          <label class="form-label" id="comp2Label">Composant 2</label>
+          <select id="comp2Select" class="gpu-select"></select>
+        </div>
+      </div>
+      <button class="compare-btn" id="compareBtn">⚖️ Lancer la comparaison</button>
+      <div id="compareResult" class="compare-result hidden"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="logo-text small">RIG<em>FORGE</em></span>
+      <span class="footer-note">Les prix sont indicatifs. Composants fictifs à des fins de démonstration.</span>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast">✅ Configuration copiée !</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
